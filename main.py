@@ -1101,126 +1101,57 @@ DASHBOARD_HTML = """<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YAHYADOUOU Dashboard</title>
+<title>YAHYADOUOU API</title>
 <style>
-:root {
- --bg:#080b18; --panel:#11172a; --panel2:#171e35;
- --blue:#42c8ff; --purple:#9b72ff; --text:#f2f4ff;
- --muted:#8d98b8; --border:rgba(140,160,255,.14);
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:radial-gradient(ellipse at top right,#20204b 0,transparent 40%),var(--bg);
- color:var(--text);font-family:system-ui,Arial,sans-serif;
- min-height:100vh;
-}
-.layout{display:flex;min-height:100vh}
-.sidebar{
- width:245px;padding:28px 18px;background:rgba(13,18,37,.9);
- border-left:1px solid var(--border);flex-shrink:0;
-}
-.logo{font-size:22px;font-weight:900;letter-spacing:1px;
- background:linear-gradient(90deg,var(--blue),var(--purple));
- -webkit-background-clip:text;color:transparent}
-.sub{color:var(--muted);font-size:12px;margin-top:5px}
-.nav{margin-top:42px}
-.nav div{padding:14px;margin:8px 0;border-radius:12px;color:var(--muted)}
-.nav .active{background:linear-gradient(100deg,#293d70,#38265e);color:white}
-.main{padding:30px;width:100%;max-width:1400px;margin:auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-h1{font-size:25px;margin:0}
-.subtitle{color:var(--muted);font-size:13px;margin-top:7px}
-button{border:1px solid var(--border);background:var(--panel2);
- color:white;padding:10px 16px;border-radius:10px;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-.card{background:linear-gradient(145deg,rgba(25,34,62,.96),rgba(15,21,40,.96));
- border:1px solid var(--border);border-radius:18px;padding:21px;
- box-shadow:0 12px 35px #0003}
-.card small{color:var(--muted)}
-.value{font-size:29px;font-weight:800;margin-top:12px}
-.blue{color:var(--blue)} .purple{color:var(--purple)}
-.section{margin-top:22px}
-.section h3{font-size:16px;margin:0 0 14px}
-.status{display:inline-flex;align-items:center;gap:8px;
- background:#172b32;color:#71f5c0;padding:8px 13px;border-radius:30px;font-size:12px}
-.dot{width:8px;height:8px;border-radius:50%;background:#53e6ad}
-pre{white-space:pre-wrap;overflow:auto;direction:ltr;text-align:left;
- background:#080d1b;color:#a9d8ff;border:1px solid var(--border);
- border-radius:14px;padding:18px;min-height:230px;max-height:390px;font-size:12px}
-.footer{color:var(--muted);font-size:11px;text-align:center;margin-top:25px}
-body.light{--bg:#edf1ff;--panel:#fff;--panel2:#e4e9fa;--text:#17203a;--muted:#596783;--border:#d6def4}
-body.light .sidebar{background:#fff}
-body.light .card{background:#fff}
-body.light pre{background:#11172a;color:#b8dcff}
-@media(max-width:760px){
- .sidebar{width:75px;padding:20px 8px}
- .logo{font-size:12px;overflow-wrap:anywhere}
- .sub,.nav span{display:none}
- .nav div{text-align:center;font-size:19px;padding:13px 5px}
- .main{padding:20px 13px}
- .grid{grid-template-columns:1fr}
- h1{font-size:21px}
-}
+  :root { --bg:#060908; --card:#0d1412; --neon:#00ff88; --cyan:#00e5ff; --txt:#e6fff5; --muted:#7ba396; }
+  body.light { --bg:#f4f7f6; --card:#ffffff; --neon:#00875a; --cyan:#0077b6; --txt:#0f172a; --muted:#475569; }
+  body { margin:0; font-family:system-ui; background:var(--bg); color:var(--txt); padding:20px; }
+  .box { max-width:920px; margin:auto; background:var(--card); border:1px solid rgba(0,255,136,.25); border-radius:14px; padding:20px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+  input { background:transparent; border:1px solid var(--cyan); color:var(--txt); padding:10px 14px; border-radius:8px; min-width:220px; }
+  button { background:var(--neon); color:#04110b; border:0; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; }
+  button.stop { background:#ff4d6d; color:#fff; }
+  button.ghost { background:transparent; color:var(--cyan); border:1px solid var(--cyan); }
+  pre { background:#030504; color:var(--neon); padding:14px; border-radius:10px; max-height:360px; overflow:auto; direction:ltr; text-align:left; font-size:12px; }
+  .pill { padding:6px 12px; border-radius:999px; border:1px solid var(--cyan); font-size:13px; }
 </style>
 </head>
 <body>
-<div class="layout">
- <aside class="sidebar">
-  <div class="logo">YAHYADOUOU</div>
-  <div class="sub">CONTROL CENTER</div>
-  <div class="nav">
-   <div class="active">▦ <span>الرئيسية</span></div>
-   <div>◉ <span>حالة الخدمة</span></div>
-   <div>▤ <span>السجلات</span></div>
+<div class="box">
+  <div class="row" style="justify-content:space-between;">
+    <h2 style="margin:0;color:var(--neon);">YAHYADOUOU — Flask</h2>
+    <button class="ghost" onclick="document.body.classList.toggle('light')">تبديل الثيم</button>
   </div>
- </aside>
- <main class="main">
-  <header class="top">
-   <div>
-    <h1>لوحة التحكم</h1>
-    <div class="subtitle">مرحبا بك في YAHYADOUOU Control Center</div>
-   </div>
-   <div>
-    <span class="status"><i class="dot"></i> مراقبة مباشرة</span>
-    <button onclick="document.body.classList.toggle('light')">☼ الثيم</button>
-   </div>
-  </header>
-  <section class="grid">
-   <div class="card"><small>حالة تسجيل الدخول</small><div class="value blue" id="login">--</div></div>
-   <div class="card"><small>الحسابات المتصلة</small><div class="value purple" id="online">0</div></div>
-   <div class="card"><small>إجمالي الحسابات</small><div class="value blue" id="total">0</div></div>
-  </section>
-  <section class="card section">
-   <h3>حالة المهام</h3>
-   <div class="value purple" id="jobs">0</div>
-   <small>المهام المسجلة حالياً</small>
-  </section>
-  <section class="section">
-   <h3>سجل النظام المباشر</h3>
-   <pre id="logs">جاري الاتصال...</pre>
-  </section>
-  <div class="footer">YAHYADOUOU • Dashboard</div>
- </main>
+  <div class="row" id="stats"></div>
+  <div class="row">
+    <input id="uid" placeholder="أدخل UID الهدف (مثال: 12345)">
+    <button onclick="callApi('/spam')">بدء السبام</button>
+    <button class="stop" onclick="callApi('/stop')">إيقاف السبام</button>
+  </div>
+  <pre id="logs">جاري التحميل...</pre>
 </div>
 <script>
+async function callApi(path){
+  const uid = document.getElementById('uid').value.trim();
+  if(!uid) return;
+  const r = await fetch(`${path}?UID=${encodeURIComponent(uid)}`);
+  const j = await r.json();
+  console.log(j);
+  refresh();
+}
 async function refresh(){
- try{
-  const r=await fetch('/status',{cache:'no-store'});
-  if(!r.ok) throw new Error('HTTP '+r.status);
-  const d=await r.json();
-  document.getElementById('login').textContent=d.login_progress ?? 'Unknown';
-  document.getElementById('online').textContent=d.online_accounts ?? 0;
-  document.getElementById('total').textContent=d.total_accounts ?? 0;
-  document.getElementById('jobs').textContent=Object.keys(d.jobs||{}).length;
-  const lines=(d.logs||[]).map(x=>'['+(x.ts||'')+'] '+(x.msg||'')).join('\\n');
-  document.getElementById('logs').textContent=lines||'لا توجد سجلات بعد';
- }catch(e){
-  document.getElementById('logs').textContent='تعذر الاتصال بالخدمة: '+e.message;
- }
+  const r = await fetch('/status');
+  const d = await r.json();
+  document.getElementById('stats').innerHTML = `
+    <span class="pill">${d.login_progress}</span>
+    <span class="pill">Online: ${d.online_accounts}/${d.total_accounts}</span>
+    <span class="pill">Jobs: ${Object.keys(d.jobs).length}</span>
+  `;
+  const lines = d.logs.map(x => `[${x.ts}] ${x.msg}`).join('\\n');
+  document.getElementById('logs').textContent = lines || 'لا توجد سجلات بعد';
 }
 refresh();
-setInterval(refresh,3000);
+setInterval(refresh, 1500);
 </script>
 </body>
 </html>"""
