@@ -25,7 +25,7 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 ACCOUNTS_FILE = os.path.join(APP_DIR, "yahya.json")
 WEB_HOST = "0.0.0.0"
-WEB_PORT = int(os.environ.get("PORT", "5000"))
+WEB_PORT = int(os.environ.get("SERVER_PORT") or os.environ.get("PORT") or "5000")
 
 AES_KEY = b"4>!?DMF*4U+:T$.4"
 AES_IV = b"tru1*eN!tIC.b}j~"
